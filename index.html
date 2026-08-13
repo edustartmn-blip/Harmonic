@@ -1,0 +1,230 @@
+<h2 class="sr-only">Гармоник хэлбэлзлийг эргэлдэх тойргийн аргаар харуулах интерактив симуляц: T ба T/2 үеүүд долгион дээр тэмдэглэгдсэн</h2>
+<div style="display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap;">
+  <button id="playBtn" style="display:flex; align-items:center; gap:6px;"><i class="ti ti-player-play" aria-hidden="true"></i><span id="playLabel">Эхлүүлэх</span></button>
+  <label style="font-size:13px; color:var(--text-secondary); display:flex; align-items:center; gap:8px; flex:1; min-width:180px;">
+    ωt
+    <input type="range" id="phaseSlider" min="0" max="1885" value="0" step="1" style="flex:1;">
+  </label>
+  <span id="phaseLabel" style="font-size:13px; font-weight:500; min-width:60px; text-align:right;">0.00π</span>
+</div>
+
+<svg width="100%" viewBox="0 0 900 400" role="img">
+  <title>Эргэлдэх тойргоор гармоник хэлбэлзлийн долгионыг y тэнхлэгт шууд холбож харуулсан диаграм</title>
+  <desc>A радиустай тойрог дээр P цэг цагийн зүүний эсрэг ω өнцөг хурдтай эргэхэд түүний y тэнхлэг дээрх проекц нь y(t)=A sin(ωt) долгионыг үүсгэнэ. T ба T/2 үеүүд t тэнхлэг дээр тэмдэглэгдсэн.</desc>
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <line x1="40" y1="210" x2="870" y2="210" stroke="var(--text-primary)" stroke-width="1" marker-end="url(#arrow2)"/>
+  <line x1="280" y1="380" x2="280" y2="40" stroke="var(--text-primary)" stroke-width="1" marker-end="url(#arrow2)"/>
+  <text class="ts" x="850" y="230">t(s)</text>
+  <text class="ts" x="292" y="36" style="font-style:italic;">y(m)</text>
+  <text class="ts" x="290" y="228">O</text>
+
+  <g id="periodMarkers"></g>
+
+  <circle cx="150" cy="210" r="130" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="0.5"/>
+  <line id="radiusLine" x1="150" y1="210" x2="280" y2="210" stroke="#7F77DD" stroke-width="1.5" marker-end="url(#arrow2)"/>
+  <circle id="pointP" cx="280" cy="210" r="7" class="c-purple"/>
+  <text id="pLabel" class="ts" x="286" y="200" style="font-weight:600;">P</text>
+  <line id="projLine" x1="280" y1="210" x2="280" y2="210" stroke="#3E63DD" stroke-width="2"/>
+  <circle id="axisDot" cx="280" cy="210" r="5" fill="#F2C94C" stroke="var(--surface-2)" stroke-width="1"/>
+
+  <path id="waveCurve" fill="none" stroke="#B3261E" stroke-width="3"/>
+  <circle id="curveDot" cx="280" cy="210" r="4" fill="#B3261E"/>
+
+  <g id="snapMarkers"></g>
+</svg>
+
+<svg width="100%" viewBox="0 0 680 140" role="img" style="margin-top:12px;">
+  <title>Хугацаанаас хурд, хурдатгалын хамаарлын график</title>
+  <desc>v(t)=Aωcosωt ба a(t)=-Aω²sinωt функцуудын графикууд, ялгаатай өнгө, шугамын хэвээр ялгагдана</desc>
+  <line x1="20" y1="30" x2="660" y2="30" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="2 2"/>
+  <line x1="20" y1="65" x2="660" y2="65" stroke="var(--border)" stroke-width="0.5"/>
+  <line x1="20" y1="100" x2="660" y2="100" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="2 2"/>
+  <path id="vCurve" fill="none" stroke="#1D9E75" stroke-width="2"/>
+  <path id="aCurve" fill="none" stroke="#D85A30" stroke-width="2" stroke-dasharray="6 3"/>
+  <circle id="vDot" cx="20" cy="65" r="4" class="c-teal"/>
+  <circle id="aDot" cx="20" cy="65" r="4" class="c-coral"/>
+  <g>
+    <line x1="440" y1="14" x2="460" y2="14" stroke="#1D9E75" stroke-width="2"/>
+    <text class="ts" x="465" y="18" fill="#1D9E75">v(t)=Aωcosωt</text>
+  </g>
+  <g>
+    <line x1="440" y1="128" x2="460" y2="128" stroke="#D85A30" stroke-width="2" stroke-dasharray="6 3"/>
+    <text class="ts" x="465" y="132" fill="#D85A30">a(t)=-Aω²sinωt</text>
+  </g>
+</svg>
+
+<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px;">
+  <div style="background:var(--surface-1); border-radius:var(--radius); padding:0.75rem;">
+    <p style="font-size:13px; color:var(--text-secondary); margin:0;">y = A sin ωt</p>
+    <p id="xVal" style="font-size:18px; font-weight:500; margin:2px 0 0;">0.00 A</p>
+  </div>
+  <div style="background:var(--surface-1); border-radius:var(--radius); padding:0.75rem;">
+    <p style="font-size:13px; color:var(--text-secondary); margin:0;">v = Aω cos ωt</p>
+    <p id="vVal" style="font-size:18px; font-weight:500; margin:2px 0 0; color:#0F6E56;">1.00 Aω</p>
+  </div>
+  <div style="background:var(--surface-1); border-radius:var(--radius); padding:0.75rem;">
+    <p style="font-size:13px; color:var(--text-secondary); margin:0;">a = -Aω² sin ωt</p>
+    <p id="aVal" style="font-size:18px; font-weight:500; margin:2px 0 0; color:#993C1D;">0.00 Aω²</p>
+  </div>
+</div>
+
+<script>
+const CX = 150, CY = 210, R = 130;
+const X_AXIS = CX + R;
+const CURVE_X0 = X_AXIS, CURVE_X1 = 860;
+const N_PERIODS = 3;
+const LOOP = N_PERIODS * 2 * Math.PI;
+const SCALE = (CURVE_X1 - CURVE_X0) / LOOP;
+
+const G2Y = 65, G2AMP = 35;
+let phase = 0;
+let playing = false;
+let rafId = null;
+
+function buildMainCurve() {
+  let d = '';
+  const steps = 400;
+  for (let i = 0; i <= steps; i++) {
+    const t = (i / steps) * LOOP;
+    const x = CURVE_X0 + t * SCALE;
+    const y = CY - R * Math.sin(t);
+    d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+  }
+  document.getElementById('waveCurve').setAttribute('d', d);
+}
+buildMainCurve();
+
+function buildSmallCurve(id, ampSign, useCos) {
+  let d = '';
+  for (let i = 0; i <= 200; i++) {
+    const t = (i/200) * 4 * Math.PI;
+    const x = 20 + (i/200) * (660 - 20);
+    const val = useCos ? Math.cos(t) : Math.sin(t);
+    const y = G2Y - ampSign * G2AMP * val;
+    d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+  }
+  document.getElementById(id).setAttribute('d', d);
+}
+buildSmallCurve('vCurve', 1, true);
+buildSmallCurve('aCurve', -1, false);
+
+const periodGroup = document.getElementById('periodMarkers');
+const periodPx = (CURVE_X1 - CURVE_X0) / N_PERIODS;
+[['T/2', periodPx / 2], ['T', periodPx]].forEach(([label, dx]) => {
+  const tx = CURVE_X0 + dx;
+  const tick = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  tick.setAttribute('x1', tx); tick.setAttribute('y1', CY - 6);
+  tick.setAttribute('x2', tx); tick.setAttribute('y2', CY + 6);
+  tick.setAttribute('stroke', 'var(--text-secondary)');
+  tick.setAttribute('stroke-width', '1');
+  periodGroup.appendChild(tick);
+
+  const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  txt.setAttribute('class', 'ts');
+  txt.setAttribute('x', tx);
+  txt.setAttribute('y', CY + 24);
+  txt.setAttribute('text-anchor', 'middle');
+  txt.textContent = label;
+  periodGroup.appendChild(txt);
+});
+
+const snapGroup = document.getElementById('snapMarkers');
+for (let k = 0; k < 8; k++) {
+  const ang = k * Math.PI / 4;
+  const mx = CX + R * Math.cos(ang);
+  const my = CY - R * Math.sin(ang);
+
+  const hit = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  hit.setAttribute('cx', mx);
+  hit.setAttribute('cy', my);
+  hit.setAttribute('r', 16);
+  hit.setAttribute('fill', 'transparent');
+  hit.style.cursor = 'pointer';
+  hit.addEventListener('mouseenter', () => snapTo(ang));
+  hit.addEventListener('click', () => snapTo(ang));
+  snapGroup.appendChild(hit);
+}
+
+function snapTo(ang) {
+  playing = false;
+  document.getElementById('playLabel').textContent = 'Эхлүүлэх';
+  document.querySelector('#playBtn i').className = 'ti ti-player-play';
+  if (rafId) cancelAnimationFrame(rafId);
+  phase = ang;
+  render(ang);
+}
+
+function render(t) {
+  const cos = Math.cos(t), sin = Math.sin(t);
+  const px = CX + R * cos, py = CY - R * sin;
+  document.getElementById('radiusLine').setAttribute('x2', px);
+  document.getElementById('radiusLine').setAttribute('y2', py);
+  document.getElementById('pointP').setAttribute('cx', px);
+  document.getElementById('pointP').setAttribute('cy', py);
+  document.getElementById('pLabel').setAttribute('x', px + 10);
+  document.getElementById('pLabel').setAttribute('y', py - 10);
+
+  document.getElementById('projLine').setAttribute('x1', px);
+  document.getElementById('projLine').setAttribute('y1', py);
+  document.getElementById('projLine').setAttribute('x2', X_AXIS);
+  document.getElementById('projLine').setAttribute('y2', py);
+  document.getElementById('axisDot').setAttribute('cy', py);
+
+  const xCurve = CURVE_X0 + t * SCALE;
+  document.getElementById('curveDot').setAttribute('cx', xCurve);
+  document.getElementById('curveDot').setAttribute('cy', py);
+
+  const gx = 20 + ((t % (4*Math.PI)) / (4*Math.PI)) * (660 - 20);
+  document.getElementById('vDot').setAttribute('cx', gx);
+  document.getElementById('vDot').setAttribute('cy', G2Y - G2AMP * cos);
+  document.getElementById('aDot').setAttribute('cx', gx);
+  document.getElementById('aDot').setAttribute('cy', G2Y + G2AMP * sin);
+
+  document.getElementById('xVal').textContent = sin.toFixed(2) + ' A';
+  document.getElementById('vVal').textContent = cos.toFixed(2) + ' Aω';
+  document.getElementById('aVal').textContent = (-sin).toFixed(2) + ' Aω²';
+
+  document.getElementById('phaseLabel').textContent = (t / Math.PI).toFixed(2) + 'π';
+  document.getElementById('phaseSlider').value = Math.round(t * 100);
+}
+render(0);
+
+let lastTime = null;
+function loop(ts) {
+  if (!playing) return;
+  if (lastTime === null) lastTime = ts;
+  const dt = (ts - lastTime) / 1000;
+  lastTime = ts;
+  phase = (phase + dt * 1.3) % LOOP;
+  render(phase);
+  rafId = requestAnimationFrame(loop);
+}
+
+document.getElementById('playBtn').addEventListener('click', () => {
+  playing = !playing;
+  document.getElementById('playLabel').textContent = playing ? 'Зогсоох' : 'Эхлүүлэх';
+  const icon = document.querySelector('#playBtn i');
+  icon.className = playing ? 'ti ti-player-pause' : 'ti ti-player-play';
+  if (playing) {
+    lastTime = null;
+    rafId = requestAnimationFrame(loop);
+  } else if (rafId) {
+    cancelAnimationFrame(rafId);
+  }
+});
+
+document.getElementById('phaseSlider').addEventListener('input', (e) => {
+  playing = false;
+  document.getElementById('playLabel').textContent = 'Эхлүүлэх';
+  document.querySelector('#playBtn i').className = 'ti ti-player-play';
+  if (rafId) cancelAnimationFrame(rafId);
+  const t = parseFloat(e.target.value) / 100;
+  phase = t;
+  render(t);
+});
+</script>
